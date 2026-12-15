@@ -17,7 +17,8 @@ Sinh hoạt mỗi sáng **5:30 – 7:00**, hằng ngày. Khởi đầu ngày m�
 ```
 index.html      # Trang chính
 styles.css      # Giao diện
-assets/         # Hình ảnh & video
+images/         # Hình ảnh (site/ = hero, giới thiệu, lịch tập; gallery/<chủ-đề>/ = thư viện ảnh)
+assets/         # Video (club-video.mp4, warmup-stretching.mp4) – file lớn, giữ nguyên đường dẫn
 ```
 
 ## Triển khai (Vercel)
