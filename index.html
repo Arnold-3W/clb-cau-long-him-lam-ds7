@@ -419,6 +419,42 @@
       });
     });
   });
+
+  // Lightbox: bấm ảnh để phóng to
+  (function () {
+    const lb = document.createElement('div');
+    lb.className = 'lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = '<button class="lb-close" aria-label="Đóng">&times;</button><button class="lb-nav lb-prev" aria-label="Ảnh trước">&#8249;</button><img alt="" /><button class="lb-nav lb-next" aria-label="Ảnh sau">&#8250;</button>';
+    document.body.appendChild(lb);
+    const big = lb.querySelector('img');
+    let list = [], idx = 0;
+    const show = i => { idx = (i + list.length) % list.length; big.src = list[idx].src; big.alt = list[idx].alt; };
+    const open = img => {
+      list = [...document.querySelectorAll('.g-item')].filter(it => it.style.display !== 'none').map(it => it.querySelector('img'));
+      if (!list.includes(img)) list = [img];
+      show(list.indexOf(img));
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+    const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; big.src = ''; };
+    document.addEventListener('click', e => {
+      const img = e.target.closest('.g-item img, .about-image img, .schedule-image img');
+      if (img) open(img);
+    });
+    lb.addEventListener('click', e => {
+      if (e.target.classList.contains('lb-prev')) show(idx - 1);
+      else if (e.target.classList.contains('lb-next')) show(idx + 1);
+      else if (e.target !== big) close();
+    });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
+    });
+  })();
 </script>
 
 </body>
